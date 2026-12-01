@@ -6,6 +6,7 @@ import { Layout, type NavTab } from './components/Layout';
 import { UndoToast, type ToastMessage } from './components/UndoToast';
 import { AuthPage } from './pages/AuthPage';
 import { LandingPage } from './pages/LandingPage';
+import { LegalPage, type LegalDocType } from './pages/LegalPage';
 import { LogMealPage } from './pages/LogMealPage';
 import { TodayPage } from './pages/TodayPage';
 import { ProgressPage } from './pages/ProgressPage';
@@ -13,7 +14,19 @@ import { SettingsPage } from './pages/SettingsPage';
 
 const AdminPage = React.lazy(() => import('./pages/AdminPage'));
 
+function getLegalDocFromPath(pathname: string): LegalDocType | null {
+  const normalized = pathname.replace(/\/+$/, '').toLowerCase();
+  if (normalized === '/privacy' || normalized === '/privacy-policy') {
+    return 'privacy';
+  }
+  if (normalized === '/terms' || normalized === '/terms-of-service') {
+    return 'terms';
+  }
+  return null;
+}
+
 export const App: React.FC = () => {
+  const [pathname, setPathname] = useState(() => window.location.pathname);
   const [bootstrapping, setBootstrapping] = useState(true);
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -33,6 +46,23 @@ export const App: React.FC = () => {
   });
   const [recentMeals, setRecentMeals] = useState<MealLog[]>([]);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setPathname(window.location.pathname);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigatePath = useCallback((nextPath: '/' | '/privacy' | '/terms') => {
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+    setPathname(nextPath);
+  }, []);
+
+  const legalDoc = getLegalDocFromPath(pathname);
 
   const showToast = useCallback((msg: ToastMessage) => {
     setToast(msg);
@@ -139,6 +169,10 @@ export const App: React.FC = () => {
     refreshTodaySummary();
   };
 
+  if (legalDoc) {
+    return <LegalPage doc={legalDoc} onNavigate={navigatePath} />;
+  }
+
   if (bootstrapping) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
@@ -155,6 +189,7 @@ export const App: React.FC = () => {
         <LandingPage
           onLogin={() => setUnauthView('login')}
           onRegister={() => setUnauthView('register')}
+          onNavigateLegal={navigatePath}
         />
       );
     }
@@ -163,6 +198,7 @@ export const App: React.FC = () => {
       <AuthPage
         initialMode={unauthView}
         onBackToLanding={() => setUnauthView('landing')}
+        onNavigateLegal={navigatePath}
         onAuthenticated={(payload) => {
           setUser(payload.user);
           setProfile(payload.profile);

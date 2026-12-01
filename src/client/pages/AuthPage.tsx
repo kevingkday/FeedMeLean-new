@@ -31,8 +31,19 @@ interface AuthSuccessPayload {
 export const AuthPage: React.FC<{
   initialMode?: 'login' | 'register';
   onBackToLanding?: () => void;
+  onNavigateLegal?: (path: '/privacy' | '/terms') => void;
   onAuthenticated: (payload: AuthSuccessPayload) => void;
-}> = ({ initialMode = 'login', onBackToLanding, onAuthenticated }) => {
+}> = ({ initialMode = 'login', onBackToLanding, onNavigateLegal, onAuthenticated }) => {
+  const handleLegalClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    path: '/privacy' | '/terms'
+  ) => {
+    if (!onNavigateLegal || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onNavigateLegal(path);
+  };
   const params = new URLSearchParams(window.location.search);
   const initialResetToken = params.get('reset_token') || '';
 
@@ -371,6 +382,26 @@ export const AuthPage: React.FC<{
             </button>
           )}
         </div>
+
+        <p className="mt-5 text-center text-xs text-slate-500">
+          By continuing, you agree to FeedMeLean&rsquo;s{' '}
+          <a
+            href="/terms"
+            onClick={(e) => handleLegalClick(e, '/terms')}
+            className="text-slate-700 font-semibold hover:text-blue-600 underline"
+          >
+            Terms of Service
+          </a>{' '}
+          and{' '}
+          <a
+            href="/privacy"
+            onClick={(e) => handleLegalClick(e, '/privacy')}
+            className="text-slate-700 font-semibold hover:text-blue-600 underline"
+          >
+            Privacy Policy
+          </a>
+          .
+        </p>
       </div>
     </div>
   );

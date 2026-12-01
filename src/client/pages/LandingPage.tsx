@@ -3,12 +3,25 @@ import React from 'react';
 interface LandingPageProps {
   onLogin: () => void;
   onRegister: () => void;
+  onNavigateLegal?: (path: '/privacy' | '/terms') => void;
 }
 
 export const LandingPage: React.FC<LandingPageProps> = ({
   onLogin,
   onRegister,
+  onNavigateLegal,
 }) => {
+  const handleLegalClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    path: '/privacy' | '/terms'
+  ) => {
+    if (!onNavigateLegal || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onNavigateLegal(path);
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* Top Navigation */}
@@ -231,7 +244,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       <footer className="bg-slate-50 py-6 border-t border-slate-200">
         <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <span>© {new Date().getFullYear()} FeedMeLean. Built for effortless body-composition tracking.</span>
-          <div className="flex items-center gap-4 font-semibold">
+          <div className="flex flex-wrap items-center justify-center gap-4 font-semibold">
+            <a
+              href="/privacy"
+              onClick={(e) => handleLegalClick(e, '/privacy')}
+              className="hover:text-blue-600"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="/terms"
+              onClick={(e) => handleLegalClick(e, '/terms')}
+              className="hover:text-blue-600"
+            >
+              Terms of Service
+            </a>
             <button
               type="button"
               onClick={onLogin}
@@ -252,3 +279,4 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     </div>
   );
 };
+
