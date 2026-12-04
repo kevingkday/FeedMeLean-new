@@ -18,8 +18,18 @@ export const LegalPage: React.FC<LegalPageProps> = ({ doc, onNavigate }) => {
     document.title = isPrivacy
       ? 'Privacy Policy — FeedMeLean'
       : 'Terms of Service — FeedMeLean';
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const targetCanonical = isPrivacy
+      ? 'https://feedmelean.com/privacy'
+      : 'https://feedmelean.com/terms';
+    if (canonicalEl) {
+      canonicalEl.href = targetCanonical;
+    }
     return () => {
       document.title = 'FeedMeLean — Reach Your Target Body Fat';
+      if (canonicalEl) {
+        canonicalEl.href = 'https://feedmelean.com/';
+      }
     };
   }, [isPrivacy]);
 

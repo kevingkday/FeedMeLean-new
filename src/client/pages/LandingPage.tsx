@@ -60,10 +60,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <section className="max-w-5xl mx-auto px-4 pt-10 pb-12 sm:pt-16 sm:pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold">
-                <span>100% Free</span>
-                <span>·</span>
-                <span>Target Body-Fat Percentage Tracker</span>
+              <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold shadow-2xs">
+                <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold uppercase tracking-wide">
+                  100% Free
+                </span>
+                <span>No subscriptions · No paywalls · No credit card</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
@@ -74,8 +75,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-                FeedMeLean isn&rsquo;t another bloated food database. Set your current and target body-fat percentage—for example, going from{' '}
-                <strong className="text-slate-900">22% to 12% body fat</strong>—and log meals in seconds using plain English.
+                FeedMeLean is a <strong className="text-slate-900">100% free</strong> body-composition and AI meal tracker—not another bloated, paywalled food database. Set your current and target body-fat percentage (e.g.,{' '}
+                <strong className="text-slate-900">22% to 12% body fat</strong>) and log meals in seconds using plain English or a photo.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
@@ -84,20 +85,31 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={onRegister}
                   className="py-3.5 px-7 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-base shadow-sm transition cursor-pointer text-center"
                 >
-                  Create Free Account →
+                  Start Free — 100% Free Forever →
                 </button>
                 <button
                   type="button"
                   onClick={onLogin}
                   className="py-3.5 px-6 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-semibold text-base transition cursor-pointer text-center"
                 >
-                  Log In to Existing Account
+                  Log In
                 </button>
               </div>
 
-              <p className="text-xs text-slate-500">
-                Completely free · No subscriptions · Works on iPhone, Android, and Desktop
-              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm font-medium text-slate-600 pt-1">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="text-emerald-600 font-bold">✓</span>
+                  <strong className="text-slate-800">100% Free</strong> (no premium tier)
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="text-emerald-600 font-bold">✓</span>
+                  No credit card required
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="text-emerald-600 font-bold">✓</span>
+                  iPhone, Android &amp; Desktop
+                </span>
+              </div>
             </div>
 
             {/* Live Example Card Preview */}

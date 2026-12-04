@@ -9,6 +9,12 @@ import { adminRoutes } from './routes/admin';
 const app = new Hono<AppContext>();
 
 app.use('*', async (c, next) => {
+  const url = new URL(c.req.url);
+  if (url.hostname === 'www.feedmelean.com') {
+    url.hostname = 'feedmelean.com';
+    url.protocol = 'https:';
+    return c.redirect(url.toString(), 301);
+  }
   await next();
   c.header('X-Content-Type-Options', 'nosniff');
   c.header('X-Frame-Options', 'DENY');
